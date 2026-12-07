@@ -17,7 +17,10 @@ public class Order {
 
     private OrderStatus status;
 
-    public Order(long l, long m, double d) {
+    public Order(long l, long m, double price) {
+        if (price <= 0) {
+            throw new IllegalArgumentException("Price must be greater than zero");
+        }
         this.status = OrderStatus.DRAFT;
     }
 
