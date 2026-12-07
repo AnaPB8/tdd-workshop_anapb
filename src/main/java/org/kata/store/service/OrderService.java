@@ -29,6 +29,9 @@ public class OrderService {
     }
 
     public Order createOrder(long id, long userId, double price) {
+        if (!this.userRepository.existsById(userId)) {
+            throw new IllegalArgumentException("User does not exist");
+        }
         Order order = new Order(id, userId, price);
         this.orderRepository.save(order);
         return order;
