@@ -57,4 +57,18 @@ class OrderTest {
         assertThrows(IllegalStateException.class, () -> order.dispatch());
     }
 
+    @Test
+    public void shouldMoveFromProcessedToDispatched() {
+        // Arrange
+        Order order = new Order(1L, 1L, 100.0);
+        order.process();
+
+        // Act
+        order.dispatch();
+        OrderStatus status = order.getStatus();
+
+        // Assert
+        assertEquals(OrderStatus.DISPATCHED, status);
+    }
+
 }
