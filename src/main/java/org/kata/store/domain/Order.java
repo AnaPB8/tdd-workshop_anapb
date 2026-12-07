@@ -29,24 +29,22 @@ public class Order {
     }
 
     public void process() {
-        changeStatus(OrderStatus.DRAFT, OrderStatus.PROCESSED,
+        changeStatus(OrderStatus.PROCESSED,
             "Only draft orders can be processed");
     }
 
     public void dispatch() {
-        changeStatus(OrderStatus.PROCESSED, OrderStatus.DISPATCHED,
+        changeStatus(OrderStatus.DISPATCHED,
             "Only processed orders can be dispatched");
     }
 
     public void deliver() {
-        changeStatus(OrderStatus.DISPATCHED, OrderStatus.DELIVERED,
+        changeStatus(OrderStatus.DELIVERED,
             "Only dispatched orders can be delivered");
     }
 
-    private void changeStatus(OrderStatus expectedStatus,
-        OrderStatus newStatus, String errorMessage) {
-        
-        if (this.status != expectedStatus) {
+    private void changeStatus(OrderStatus newStatus, String errorMessage) {
+        if (!this.status.canTransitionTo(newStatus)) {
             throw new IllegalStateException(errorMessage);
         }
 

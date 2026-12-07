@@ -17,5 +17,18 @@ public enum OrderStatus {
     DRAFT,
     PROCESSED,
     DISPATCHED,
-    DELIVERED
+    DELIVERED;
+
+    public boolean canTransitionTo(OrderStatus newStatus) {
+        switch (this) {
+            case DRAFT:
+                return newStatus == PROCESSED;
+            case PROCESSED:
+                return newStatus == DISPATCHED;
+            case DISPATCHED:
+                return newStatus == DELIVERED;
+            default:
+                return false;
+        }
+    }
 }
