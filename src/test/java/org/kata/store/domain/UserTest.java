@@ -46,4 +46,16 @@ class UserTest {
         assertThrows(IllegalArgumentException.class,
             () -> new User(id, name, surname));
     }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    public void shouldRejectEmptyOrNullSurname(String surname) {
+        // Arrange
+        long id = 1L;
+        String name = "Marta";
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class,
+            () -> new User(id, name, surname));
+    }
 }
