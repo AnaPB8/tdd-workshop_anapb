@@ -96,4 +96,14 @@ class OrderTest {
         assertThrows(IllegalStateException.class, () -> order.deliver());
     }
 
+    @Test
+    public void shouldNotMoveFromDispatchedToProcessed() {
+        // Arrange
+        Order order = new Order(1L, 1L, 100.0);
+        order.process();
+        order.dispatch();
+
+        // Act & Assert
+        assertThrows(IllegalStateException.class, () -> order.process());
+    }
 }
