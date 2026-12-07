@@ -86,4 +86,14 @@ class OrderTest {
         assertEquals(OrderStatus.DELIVERED, status);
     }
 
+    @Test
+    public void shouldNotSkipFromProcessedToDelivered() {
+        // Arrange
+        Order order = new Order(1L, 1L, 100.0);
+        order.process();
+
+        // Act & Assert
+        assertThrows(IllegalStateException.class, () -> order.deliver());
+    }
+
 }
