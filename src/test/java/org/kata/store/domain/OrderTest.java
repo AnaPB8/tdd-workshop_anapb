@@ -1,5 +1,8 @@
 package org.kata.store.domain;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+
 /*
  * TODO: Tests unitarios de Order y de su flujo de estados.
  *
@@ -17,4 +20,17 @@ package org.kata.store.domain;
  *   - Haz un commit en rojo, otro en verde y otro tras refactorizar.
  */
 class OrderTest {
+
+    @Test
+    public void shouldStartInDraftStatus() {
+        // Arrange
+        Order order = new Order(1L, 1L, 100.0);
+
+        // Act
+        OrderStatus status = order.getStatus();
+
+        // Assert
+        assertEquals(OrderStatus.DRAFT, status);
+    }
+
 }
