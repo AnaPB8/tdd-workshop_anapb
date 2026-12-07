@@ -15,15 +15,18 @@ public class User {
     private String name, surname;
 
     public User(long id, String name, String surname) {
-        if (name == null || name.isEmpty()) {
-            throw new IllegalArgumentException("Name cannot be null or empty");
-        }
-        if (surname == null || surname.isEmpty()) {
-            throw new IllegalArgumentException("Surname cannot be null or empty");
-        }
+        validateRequiredStringField(name, "Name");
+        validateRequiredStringField(surname, "Surname");
         this.id = id;
         this.name = name;
         this.surname = surname;
+    }
+
+    private void validateRequiredStringField(String value, String fieldName) {
+        if (value == null || value.isEmpty()) {
+            throw new IllegalArgumentException(
+                fieldName + " cannot be null or empty");
+        }
     }
 
     public Long getId() {
