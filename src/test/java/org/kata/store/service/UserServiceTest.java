@@ -1,7 +1,9 @@
 package org.kata.store.service;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
 import org.kata.store.domain.User;
@@ -34,5 +36,19 @@ class UserServiceTest {
 
         // Assert
         verify(userRepository).save(user);
+    }
+
+    @Test
+    public void shouldRejectUserWithDuplicatedId() {
+        // Arrange
+        UserRepository userRepository = mock(UserRepository.class);
+        UserService userService = new UserService(userRepository);
+        User user = new User(1L, "Marta", "Lopez");
+
+        when(userRepository.existsById(user.getId())).thenReturn(true);
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class,
+            () -> userService.registerUser(user));
     }
 }
