@@ -1,6 +1,8 @@
 package org.kata.store.domain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import org.junit.jupiter.api.Test;
 
 /*
@@ -44,6 +46,15 @@ class OrderTest {
 
         // Assert
         assertEquals(OrderStatus.PROCESSED, status);
+    }
+
+    @Test
+    public void shouldNotSkipFromDraftToDispatched() {
+        // Arrange
+        Order order = new Order(1L, 1L, 100.0);
+
+        // Act & Assert
+        assertThrows(IllegalStateException.class, () -> order.dispatch());
     }
 
 }
