@@ -1,6 +1,9 @@
 package org.kata.store.domain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
 
 import org.junit.jupiter.api.Test;
 
@@ -30,5 +33,17 @@ class UserTest {
         assertEquals(id, user.getId());
         assertEquals(name, user.getName());
         assertEquals(surname, user.getSurname());
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    public void shouldRejectEmptyOrNullName(String name) {
+        // Arrange
+        long id = 1L;
+        String surname = "Lopez";
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class,
+            () -> new User(id, name, surname));
     }
 }
