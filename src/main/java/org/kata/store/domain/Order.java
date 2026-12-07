@@ -28,4 +28,12 @@ public class Order {
     public void process() {
         this.status = OrderStatus.PROCESSED;
     }
+
+    public void dispatch() {
+        if (status != OrderStatus.PROCESSED) {
+            throw new IllegalStateException("Only processed orders can be dispatched");
+        }
+
+        this.status = OrderStatus.DISPATCHED;
+    }
 }
