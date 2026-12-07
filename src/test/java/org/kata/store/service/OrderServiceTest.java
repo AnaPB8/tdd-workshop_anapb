@@ -1,7 +1,15 @@
 package org.kata.store.service;
 
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.Test;
+import org.kata.store.domain.Order;
 import org.kata.store.domain.OrderStatus;
+import org.kata.store.repository.OrderRepository;
+import org.kata.store.repository.UserRepository;
 
 /*
  * TODO: Tests unitarios de OrderService con Mockito.
