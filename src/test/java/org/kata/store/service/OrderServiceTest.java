@@ -9,6 +9,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.kata.store.domain.Order;
 import org.kata.store.domain.OrderStatus;
 import org.kata.store.repository.OrderRepository;
@@ -78,5 +80,20 @@ class OrderServiceTest {
         assertThrows(IllegalArgumentException.class,
             () -> orderService.createOrder(10L, 1L, 100.0));
         verify(orderRepository, never()).save(any());
+    }
+
+    @ParameterizedTest
+    @ValueSource(doubles = {0.0, -100.0, -0.01})
+    public void shouldRejectOrderWithInvalidPrice(double price) {
+        // Arrange
+        UserRepository userRepository = mock(UserRepository.class);
+        OrderRepository orderRepository = mock(OrderRepository.class);
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+
+        when(userRepository.existsById(1L)).thenReturn(true);
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class,
+            () -> orderService.createOrder(10L, 1L, price));
     }
 }
