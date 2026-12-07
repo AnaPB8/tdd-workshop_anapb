@@ -24,4 +24,8 @@ public class Order {
     public OrderStatus getStatus() {
         return this.status;
     }
+
+    public void process() {
+        this.status = OrderStatus.PROCESSED;
+    }
 }
