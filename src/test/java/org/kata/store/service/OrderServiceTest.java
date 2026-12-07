@@ -2,7 +2,9 @@ package org.kata.store.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -61,5 +63,20 @@ class OrderServiceTest {
         assertThrows(IllegalArgumentException.class, () -> {
             orderService.createOrder(10L, 1L, 100.0);
         });
+    }
+
+    @Test
+    public void shouldNotSaveOrderWhenUserDoesNotExist() {
+        // Arrange
+        UserRepository userRepository = mock(UserRepository.class);
+        OrderRepository orderRepository = mock(OrderRepository.class);
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+
+        when(userRepository.existsById(1L)).thenReturn(false);
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class,
+            () -> orderService.createOrder(10L, 1L, 100.0));
+        verify(orderRepository, never()).save(any());
     }
 }
