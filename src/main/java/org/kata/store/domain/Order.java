@@ -38,6 +38,9 @@ public class Order {
     }
 
     public void deliver() {
+        if (status != OrderStatus.DISPATCHED) {
+            throw new IllegalStateException("Only dispatched orders can be delivered");
+        }
         this.status = OrderStatus.DELIVERED;
     }
 }
