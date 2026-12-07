@@ -26,6 +26,9 @@ public class Order {
     }
 
     public void process() {
+        if (status != OrderStatus.DRAFT) {
+            throw new IllegalStateException("Only draft orders can be processed");
+        }
         this.status = OrderStatus.PROCESSED;
     }
 
