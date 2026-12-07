@@ -7,6 +7,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.kata.store.domain.User;
 import org.kata.store.repository.UserRepository;
@@ -26,13 +27,20 @@ import org.kata.store.repository.UserRepository;
  */
 class UserServiceTest {
 
+    private UserRepository userRepository;
+    private UserService userService;
+    private User user;
+
+    @BeforeEach
+    public void setUp() {
+        // Arrange
+        userRepository = mock(UserRepository.class);
+        userService = new UserService(userRepository);
+        user = new User(1L, "Marta", "Lopez");
+    }
+
     @Test
     public void shouldSaveNewUser() {
-        // Arrange
-        UserRepository userRepository = mock(UserRepository.class);
-        UserService userService = new UserService(userRepository);
-        User user = new User(1L, "Marta", "Lopez");
-
         // Act
         userService.registerUser(user);
 
@@ -43,10 +51,6 @@ class UserServiceTest {
     @Test
     public void shouldRejectUserWithDuplicatedId() {
         // Arrange
-        UserRepository userRepository = mock(UserRepository.class);
-        UserService userService = new UserService(userRepository);
-        User user = new User(1L, "Marta", "Lopez");
-
         when(userRepository.existsById(user.getId())).thenReturn(true);
 
         // Act & Assert
@@ -57,10 +61,6 @@ class UserServiceTest {
     @Test
     public void shouldNotSaveUserWithDuplicatedId() {
         // Arrange
-        UserRepository userRepository = mock(UserRepository.class);
-        UserService userService = new UserService(userRepository);
-        User user = new User(1L, "Marta", "Lopez");
-
         when(userRepository.existsById(user.getId())).thenReturn(true);
 
         // Act & Assert
