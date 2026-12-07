@@ -1,5 +1,8 @@
 package org.kata.store.service;
 
+import org.junit.Test;
+import org.kata.store.domain.OrderStatus;
+
 /*
  * TODO: Tests unitarios de OrderService con Mockito.
  *
@@ -18,4 +21,21 @@ package org.kata.store.service;
  *   - Mock: compruebas con verify que el servicio llamó a la dependencia (comportamiento).
  */
 class OrderServiceTest {
+
+    @Test
+    public void shouldCreateOrderInDraftForExistingUser() {
+        // Arrange
+        UserRepository userRepository = mock(UserRepository.class);
+        OrderRepository orderRepository = mock(OrderRepository.class);
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+
+        when(userRepository.existsById(1L)).thenReturn(true);
+
+        // Act
+        Order order = orderService.createOrder(10L, 1L, 100.0);
+
+        // Assert
+        assertEquals(OrderStatus.DRAFT, order.getStatus());
+        verify(orderRepository).save(order);
+    }
 }
