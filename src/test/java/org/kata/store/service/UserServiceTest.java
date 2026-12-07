@@ -1,5 +1,12 @@
 package org.kata.store.service;
 
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+
+import org.junit.jupiter.api.Test;
+import org.kata.store.domain.User;
+import org.kata.store.repository.UserRepository;
+
 /*
  * TODO: Tests unitarios de UserService con Mockito.
  *
@@ -14,4 +21,18 @@ package org.kata.store.service;
  * @ExtendWith(MockitoExtension.class) y @Mock.
  */
 class UserServiceTest {
+
+    @Test
+    public void shouldSaveNewUser() {
+        // Arrange
+        UserRepository userRepository = mock(UserRepository.class);
+        UserService userService = new UserService(userRepository);
+        User user = new User(1L, "Marta", "Lopez");
+
+        // Act
+        userService.registerUser(user);
+
+        // Assert
+        verify(userRepository).save(user);
+    }
 }
