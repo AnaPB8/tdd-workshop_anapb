@@ -106,4 +106,18 @@ class OrderTest {
         // Act & Assert
         assertThrows(IllegalStateException.class, () -> order.process());
     }
+
+    @Test
+    public void shouldNotChangeStatusWhenDelivered() {
+        // Arrange
+        Order order = new Order(1L, 1L, 100.0);
+        order.process();
+        order.dispatch();
+        order.deliver();
+
+        // Act & Assert
+        assertThrows(IllegalStateException.class, () -> order.process());
+        assertThrows(IllegalStateException.class, () -> order.dispatch());
+        assertThrows(IllegalStateException.class, () -> order.deliver());
+    }
 }
