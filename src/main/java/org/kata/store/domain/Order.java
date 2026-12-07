@@ -36,4 +36,8 @@ public class Order {
 
         this.status = OrderStatus.DISPATCHED;
     }
+
+    public void deliver() {
+        this.status = OrderStatus.DELIVERED;
+    }
 }
