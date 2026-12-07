@@ -21,6 +21,10 @@ public class UserService {
     }
 
     public void registerUser(User user) {
+        if (this.userRepository.existsById(user.getId())) {
+            throw new IllegalArgumentException(
+                "User with id " + user.getId() + " already exists");
+        }
         this.userRepository.save(user);
     }
 }
