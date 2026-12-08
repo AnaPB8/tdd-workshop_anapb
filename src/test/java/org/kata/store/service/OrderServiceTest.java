@@ -97,25 +97,20 @@ class OrderServiceTest {
             () -> orderService.createOrder(10L, 1L, price));
     }
 
-    static Stream<OrderStatus> validNextStatuses() {
+    static Stream<OrderStatus[]> validStatusTransitions() {
         return Stream.of(
-            OrderStatus.PROCESSED,
-            OrderStatus.DISPATCHED,
-            OrderStatus.DELIVERED);
+            new OrderStatus[]{OrderStatus.DRAFT, OrderStatus.PROCESSED},
+            new OrderStatus[]{OrderStatus.PROCESSED, OrderStatus.DISPATCHED},
+            new OrderStatus[]{OrderStatus.DISPATCHED, OrderStatus.DELIVERED}
+        );
     }
 
     @ParameterizedTest
-    @MethodSource("validNextStatuses")
-    public void shouldAdvanceOrderToNextStatus(OrderStatus nextStatus) {
+    @MethodSource("validStatusTransitions")
+    public void shouldAdvanceOrderToNextStatus(
+        OrderStatus currentStatus, OrderStatus nextStatus) {
         // Arrange
-        Order order = new Order(10L, 1L, 100.0);
-
-        if (nextStatus == OrderStatus.DISPATCHED) {
-            order.process();
-        } else if (nextStatus == OrderStatus.DELIVERED) {
-            order.process();
-            order.dispatch();
-        }
+        Order order = createOrderWithStatus(currentStatus);
 
         // Act
         orderService.changeOrderStatus(order, nextStatus);
@@ -150,21 +145,25 @@ class OrderServiceTest {
     public void shouldRejectInvalidStatusTransition(
         OrderStatus currentStatus, OrderStatus nextStatus) {
         // Arrange
-        Order order = new Order(10L, 1L, 100.0);
-
-        if (currentStatus == OrderStatus.PROCESSED) {
-            order.process();
-        } else if (currentStatus == OrderStatus.DISPATCHED) {
-            order.process();
-            order.dispatch();
-        } else if (currentStatus == OrderStatus.DELIVERED) {
-            order.process();
-            order.dispatch();
-            order.deliver();
-        }
+        Order order = createOrderWithStatus(currentStatus);
 
         // Act & Assert
         assertThrows(IllegalStateException.class,
             () -> orderService.changeOrderStatus(order, nextStatus));
+    }
+
+    private Order createOrderWithStatus(OrderStatus status) {
+        Order order = new Order(10L, 1L, 100.0);
+        if (status == OrderStatus.PROCESSED) {
+            order.process();
+        } else if (status == OrderStatus.DISPATCHED) {
+            order.process();
+            order.dispatch();
+        } else if (status == OrderStatus.DELIVERED) {
+            order.process();
+            order.dispatch();
+            order.deliver();
+        }
+        return order;
     }
 }
