@@ -33,6 +33,8 @@ import org.kata.store.repository.UserRepository;
  *   - shouldAdvanceOrderToNextStatus               -> (hecho usando 3 transiciones válidas con @MethodSource)
  *   - shouldRejectInvalidStatusTransition          -> (hecho usando 13 transiciones inválidas con @MethodSource)
  *
+ * Tests adicionales implementados:
+ *   - shouldNotSaveOrderWithInvalidPrice (hecho usando 3 precios inválidos con @ValueSource)
  * Recuerda la diferencia:
  *   - Stub: la dependencia devuelve un valor fijo y compruebas el resultado (estado).
  *   - Mock: compruebas con verify que el servicio llamó a la dependencia (comportamiento).
@@ -165,5 +167,18 @@ class OrderServiceTest {
             order.deliver();
         }
         return order;
+    }
+
+    @ParameterizedTest
+    @ValueSource(doubles = {0.0, -100.0, -0.01})
+    public void shouldNotSaveOrderWithInvalidPrice(double price) {
+        // Arrange
+        when(userRepository.existsById(1L)).thenReturn(true);
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class,
+            () -> orderService.createOrder(10L, 1L, price));
+
+        verify(orderRepository, never()).save(any());
     }
 }
