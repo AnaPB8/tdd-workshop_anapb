@@ -39,4 +39,36 @@ public class OrderSteps {
     public void checkOrderStatus(String status) {
         assertEquals(OrderStatus.valueOf(status), order.getStatus());
     }
+
+    @Given("un pedido en estado {string}")
+    public void createOrderWithStatus(String status) {
+        userService.registerUser(new User(1L, "Ana", "García"));
+        order = orderService.createOrder(10L, 1L, 50.0);
+
+        OrderStatus currentStatus = OrderStatus.valueOf(status);
+
+        if (currentStatus == OrderStatus.PROCESSED) {
+            orderService.changeOrderStatus(order, OrderStatus.PROCESSED);
+        } else if (currentStatus == OrderStatus.DISPATCHED) {
+            orderService.changeOrderStatus(order, OrderStatus.PROCESSED);
+            orderService.changeOrderStatus(order, OrderStatus.DISPATCHED);
+        }
+    }
+
+    @When("avanzo el pedido")
+    public void advanceOrder() {
+        switch (order.getStatus()) {
+            case DRAFT:
+                orderService.changeOrderStatus(order, OrderStatus.PROCESSED);
+                break;
+            case PROCESSED:
+                orderService.changeOrderStatus(order, OrderStatus.DISPATCHED);
+                break;
+            case DISPATCHED:
+                orderService.changeOrderStatus(order, OrderStatus.DELIVERED);
+                break;
+            default:
+                throw new IllegalStateException("Invalid status transition");
+        }
+    }
 }
