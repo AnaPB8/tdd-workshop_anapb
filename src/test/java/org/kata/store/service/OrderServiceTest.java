@@ -35,6 +35,7 @@ import org.kata.store.repository.UserRepository;
  *
  * Tests adicionales implementados:
  *   - shouldNotSaveOrderWithInvalidPrice (hecho usando 3 precios inválidos con @ValueSource)
+ * 
  * Recuerda la diferencia:
  *   - Stub: la dependencia devuelve un valor fijo y compruebas el resultado (estado).
  *   - Mock: compruebas con verify que el servicio llamó a la dependencia (comportamiento).
@@ -157,11 +158,28 @@ class OrderServiceTest {
         OrderStatus currentStatus, OrderStatus nextStatus) {
         // Arrange
         Order order = createOrderWithStatus(currentStatus);
+        String expectedMessage = getExpectedExceptionMessage(nextStatus);
 
         // Act & Assert
-        assertThrows(IllegalStateException.class,
+        IllegalStateException exception = assertThrows(
+            IllegalStateException.class,
             () -> orderService.changeOrderStatus(order, nextStatus));
+
+        assertEquals(expectedMessage, exception.getMessage());
         assertEquals(currentStatus, order.getStatus());
+    }
+
+    private String getExpectedExceptionMessage(OrderStatus nextStatus) {
+        switch (nextStatus) {
+            case PROCESSED:
+                return "Only draft orders can be processed";
+            case DISPATCHED:
+                return "Only processed orders can be dispatched";
+            case DELIVERED:
+                return "Only dispatched orders can be delivered";
+            default:
+                return "Invalid status transition";
+        }
     }
 
     private Order createOrderWithStatus(OrderStatus status) {
