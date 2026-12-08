@@ -136,9 +136,23 @@ class OrderTest {
         order.deliver();
 
         // Act & Assert
-        assertThrows(IllegalStateException.class, () -> order.process());
-        assertThrows(IllegalStateException.class, () -> order.dispatch());
-        assertThrows(IllegalStateException.class, () -> order.deliver());
+        IllegalStateException processException = assertThrows(
+            IllegalStateException.class, () -> order.process());
+
+        assertEquals("Only draft orders can be processed",
+            processException.getMessage());
+
+        IllegalStateException dispatchException = assertThrows(
+            IllegalStateException.class, () -> order.dispatch());
+
+        assertEquals("Only processed orders can be dispatched",
+            dispatchException.getMessage());
+
+        IllegalStateException deliverException = assertThrows(
+            IllegalStateException.class, () -> order.deliver());
+
+        assertEquals("Only dispatched orders can be delivered",
+            deliverException.getMessage());
     }
 
     @ParameterizedTest
