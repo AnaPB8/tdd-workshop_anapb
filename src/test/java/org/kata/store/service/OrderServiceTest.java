@@ -8,8 +8,11 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.util.stream.Stream;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.kata.store.domain.Order;
 import org.kata.store.domain.OrderStatus;
@@ -95,5 +98,36 @@ class OrderServiceTest {
         // Act & Assert
         assertThrows(IllegalArgumentException.class,
             () -> orderService.createOrder(10L, 1L, price));
+    }
+
+    static Stream<OrderStatus> validNextStatuses() {
+        return Stream.of(
+            OrderStatus.PROCESSED,
+            OrderStatus.DISPATCHED,
+            OrderStatus.DELIVERED);
+    }
+
+    @ParameterizedTest
+    @MethodSource("validNextStatuses")
+    public void shouldAdvanceOrderToNextStatus(OrderStatus nextStatus) {
+        // Arrange
+        UserRepository userRepository = mock(UserRepository.class);
+        OrderRepository orderRepository = mock(OrderRepository.class);
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+
+        Order order = new Order(10L, 1L, 100.0);
+
+        if (nextStatus == OrderStatus.DISPATCHED) {
+            order.process();
+        } else if (nextStatus == OrderStatus.DELIVERED) {
+            order.process();
+            order.dispatch();
+        }
+
+        // Act
+        orderService.changeOrderStatus(order, nextStatus);
+
+        // Assert
+        assertEquals(nextStatus, order.getStatus());
     }
 }
