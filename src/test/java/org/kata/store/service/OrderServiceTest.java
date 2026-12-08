@@ -155,6 +155,7 @@ class OrderServiceTest {
         // Act & Assert
         assertThrows(IllegalStateException.class,
             () -> orderService.changeOrderStatus(order, nextStatus));
+        assertEquals(currentStatus, order.getStatus());
     }
 
     private Order createOrderWithStatus(OrderStatus status) {
