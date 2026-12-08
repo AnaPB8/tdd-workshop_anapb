@@ -100,8 +100,12 @@ class OrderServiceTest {
         when(userRepository.existsById(1L)).thenReturn(true);
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException exception = assertThrows(
+            IllegalArgumentException.class,
             () -> orderService.createOrder(10L, 1L, price));
+
+        assertEquals("Price must be greater than zero",
+            exception.getMessage());
     }
 
     static Stream<OrderStatus[]> validStatusTransitions() {
