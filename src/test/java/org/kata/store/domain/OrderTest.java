@@ -94,7 +94,11 @@ class OrderTest {
     @Test
     public void shouldNotSkipFromDraftToDispatched() {
         // Act & Assert
-        assertThrows(IllegalStateException.class, () -> order.dispatch());
+        IllegalStateException exception = assertThrows(
+            IllegalStateException.class, () -> order.dispatch());
+        
+        assertEquals("Only processed orders can be dispatched",
+            exception.getMessage());
     }
 
     @Test
