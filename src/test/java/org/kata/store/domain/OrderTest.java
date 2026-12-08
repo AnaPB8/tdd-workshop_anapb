@@ -163,8 +163,11 @@ class OrderTest {
         long userId = 1L;
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class,
-            () -> new Order(id, userId, price));
+        IllegalArgumentException exception = assertThrows(
+            IllegalArgumentException.class, () -> new Order(id, userId, price));
+
+        assertEquals("Price must be greater than zero",
+            exception.getMessage());
     }
 
     private void prepareOrderWithStatus(OrderStatus status) {
