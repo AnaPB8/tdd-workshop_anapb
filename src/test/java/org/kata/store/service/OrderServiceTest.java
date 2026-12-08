@@ -75,9 +75,11 @@ class OrderServiceTest {
         when(userRepository.existsById(1L)).thenReturn(false);
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class, () -> {
-            orderService.createOrder(10L, 1L, 100.0);
-        });
+        IllegalArgumentException exception = assertThrows(
+            IllegalArgumentException.class,
+            () -> orderService.createOrder(10L, 1L, 100.0));
+
+        assertEquals("User does not exist", exception.getMessage());
     }
 
     @Test
