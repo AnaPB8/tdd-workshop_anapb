@@ -33,7 +33,7 @@ class UserServiceTest {
     private User user;
 
     @BeforeEach
-    public void setUp() {
+    void setUp() {
         // Arrange
         userRepository = mock(UserRepository.class);
         userService = new UserService(userRepository);
@@ -41,7 +41,7 @@ class UserServiceTest {
     }
 
     @Test
-    public void shouldSaveNewUser() {
+    void shouldSaveNewUser() {
         // Act
         userService.registerUser(user);
 
@@ -50,7 +50,7 @@ class UserServiceTest {
     }
 
     @Test
-    public void shouldRejectUserWithDuplicatedId() {
+    void shouldRejectUserWithDuplicatedId() {
         // Arrange
         when(userRepository.existsById(user.getId())).thenReturn(true);
 
@@ -63,7 +63,7 @@ class UserServiceTest {
     }
 
     @Test
-    public void shouldNotSaveUserWithDuplicatedId() {
+    void shouldNotSaveUserWithDuplicatedId() {
         // Arrange
         when(userRepository.existsById(user.getId())).thenReturn(true);
 

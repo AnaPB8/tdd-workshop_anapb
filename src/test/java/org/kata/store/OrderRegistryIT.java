@@ -40,7 +40,7 @@ class OrderRegistryIT {
     private User user;
 
     @BeforeEach
-    public void setup() {
+    void setup() {
         // Arrange
         UserRepositoryImpl userRepository = new UserRepositoryImpl();
         orderRepository = new OrderRepositoryImpl();
@@ -52,7 +52,7 @@ class OrderRegistryIT {
     }
 
     @Test
-    public void shouldRegisterUserAndDeliverOrder() {
+    void shouldRegisterUserAndDeliverOrder() {
         // Act
         userService.registerUser(user);
         Order order = orderService.createOrder(10L, user.getId(), 100.54);
@@ -66,7 +66,7 @@ class OrderRegistryIT {
     }
 
     @Test
-    public void shouldRetrieveDeliveredOrderFromRepository() {
+    void shouldRetrieveDeliveredOrderFromRepository() {
         // Act
         userService.registerUser(user);
         Order order = orderService.createOrder(10L, user.getId(), 100.54);

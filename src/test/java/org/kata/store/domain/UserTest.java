@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test;
 class UserTest {
 
     @Test
-    public void shouldCreateUserWithIdNameAndSurname() {
+    void shouldCreateUserWithIdNameAndSurname() {
         // Arrange
         long id = 1L;
         String name = "Marta";
@@ -41,7 +41,7 @@ class UserTest {
 
     @ParameterizedTest
     @NullAndEmptySource
-    public void shouldRejectEmptyOrNullName(String name) {
+    void shouldRejectEmptyOrNullName(String name) {
         // Arrange
         long id = 1L;
         String surname = "Lopez";
@@ -54,7 +54,7 @@ class UserTest {
 
     @ParameterizedTest
     @NullAndEmptySource
-    public void shouldRejectEmptyOrNullSurname(String surname) {
+    void shouldRejectEmptyOrNullSurname(String surname) {
         // Arrange
         long id = 1L;
         String name = "Marta";

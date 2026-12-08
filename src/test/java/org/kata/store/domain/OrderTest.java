@@ -39,13 +39,13 @@ class OrderTest {
     private Order order;
 
     @BeforeEach
-    public void setUp() {
+    void setUp() {
         // Arrange
         order = new Order(1L, 1L, 100.0);
     }
 
     @Test
-    public void shouldCreateOrderWithIdUserIdAndPrice() {
+    void shouldCreateOrderWithIdUserIdAndPrice() {
         // Arrange
         long id = 10L;
         long userId = 1L;
@@ -61,7 +61,7 @@ class OrderTest {
     }
 
     @Test
-    public void shouldStartInDraftStatus() {
+    void shouldStartInDraftStatus() {
         // Act
         OrderStatus status = order.getStatus();
 
@@ -79,7 +79,7 @@ class OrderTest {
 
     @ParameterizedTest
     @MethodSource("validStatusTransitions")
-    public void shouldAdvanceOrderToNextStatus(
+    void shouldAdvanceOrderToNextStatus(
         OrderStatus currentStatus, OrderStatus nextStatus) {
         // Arrange
         prepareOrderWithStatus(currentStatus);
@@ -92,7 +92,7 @@ class OrderTest {
     }
 
     @Test
-    public void shouldNotSkipFromDraftToDispatched() {
+    void shouldNotSkipFromDraftToDispatched() {
         // Act & Assert
         IllegalStateException exception = assertThrows(
             IllegalStateException.class, () -> order.dispatch());
@@ -102,7 +102,7 @@ class OrderTest {
     }
 
     @Test
-    public void shouldNotSkipFromProcessedToDelivered() {
+    void shouldNotSkipFromProcessedToDelivered() {
         // Arrange
         order.process();
 
@@ -115,7 +115,7 @@ class OrderTest {
     }
 
     @Test
-    public void shouldNotMoveFromDispatchedToProcessed() {
+    void shouldNotMoveFromDispatchedToProcessed() {
         // Arrange
         order.process();
         order.dispatch();
@@ -129,7 +129,7 @@ class OrderTest {
     }
 
     @Test
-    public void shouldNotChangeStatusWhenDelivered() {
+    void shouldNotChangeStatusWhenDelivered() {
         // Arrange
         order.process();
         order.dispatch();
@@ -157,7 +157,7 @@ class OrderTest {
 
     @ParameterizedTest
     @ValueSource(doubles = {0.0, -100.0, -0.01})
-    public void shouldRejectPriceLowerOrEqualThanZero(double price) {
+    void shouldRejectPriceLowerOrEqualThanZero(double price) {
         // Arrange
         long id = 1L;
         long userId = 1L;

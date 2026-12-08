@@ -28,7 +28,7 @@ class PostgreSQLUserRepositoryIT {
     private PostgreSQLUserRepository repository;
 
     @BeforeEach
-    public void setup() {
+    void setup() {
         // Arrange
         repository = new PostgreSQLUserRepository(
             postgres.getJdbcUrl(),
@@ -37,7 +37,7 @@ class PostgreSQLUserRepositoryIT {
     }
 
     @Test
-    public void shouldSaveUserInPostgreSQL() {
+    void shouldSaveUserInPostgreSQL() {
         // Arrange
         User user = new User(1L, "Marta", "Lopez");
 
@@ -49,7 +49,7 @@ class PostgreSQLUserRepositoryIT {
     }
 
     @Test
-    public void shouldReturnFalseWhenUserDoesNotExist() {
+    void shouldReturnFalseWhenUserDoesNotExist() {
         // Act
         boolean exists = repository.existsById(99L);
 

@@ -47,7 +47,7 @@ class OrderServiceTest {
     private OrderService orderService;
 
     @BeforeEach
-    public void setup() {
+    void setup() {
         // Arrange
         userRepository = mock(UserRepository.class);
         orderRepository = mock(OrderRepository.class);
@@ -55,7 +55,7 @@ class OrderServiceTest {
     }
 
     @Test
-    public void shouldCreateOrderInDraftForExistingUser() {
+    void shouldCreateOrderInDraftForExistingUser() {
         // Arrange
         when(userRepository.existsById(1L)).thenReturn(true);
 
@@ -71,7 +71,7 @@ class OrderServiceTest {
     }
 
     @Test
-    public void shouldRejectOrderForUnknownUser() {
+    void shouldRejectOrderForUnknownUser() {
         // Arrange
         when(userRepository.existsById(1L)).thenReturn(false);
 
@@ -84,7 +84,7 @@ class OrderServiceTest {
     }
 
     @Test
-    public void shouldNotSaveOrderWhenUserDoesNotExist() {
+    void shouldNotSaveOrderWhenUserDoesNotExist() {
         // Arrange
         when(userRepository.existsById(1L)).thenReturn(false);
 
@@ -96,7 +96,7 @@ class OrderServiceTest {
 
     @ParameterizedTest
     @ValueSource(doubles = {0.0, -100.0, -0.01})
-    public void shouldRejectOrderWithInvalidPrice(double price) {
+    void shouldRejectOrderWithInvalidPrice(double price) {
         // Arrange
         when(userRepository.existsById(1L)).thenReturn(true);
 
@@ -119,7 +119,7 @@ class OrderServiceTest {
 
     @ParameterizedTest
     @MethodSource("validStatusTransitions")
-    public void shouldAdvanceOrderToNextStatus(
+    void shouldAdvanceOrderToNextStatus(
         OrderStatus currentStatus, OrderStatus nextStatus) {
         // Arrange
         Order order = createOrderWithStatus(currentStatus);
@@ -154,7 +154,7 @@ class OrderServiceTest {
 
     @ParameterizedTest
     @MethodSource("invalidStatusTransitions")
-    public void shouldRejectInvalidStatusTransition(
+    void shouldRejectInvalidStatusTransition(
         OrderStatus currentStatus, OrderStatus nextStatus) {
         // Arrange
         Order order = createOrderWithStatus(currentStatus);
@@ -199,7 +199,7 @@ class OrderServiceTest {
 
     @ParameterizedTest
     @ValueSource(doubles = {0.0, -100.0, -0.01})
-    public void shouldNotSaveOrderWithInvalidPrice(double price) {
+    void shouldNotSaveOrderWithInvalidPrice(double price) {
         // Arrange
         when(userRepository.existsById(1L)).thenReturn(true);
 
