@@ -10,6 +10,7 @@ import static org.mockito.Mockito.when;
 
 import java.util.stream.Stream;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -38,13 +39,21 @@ import org.kata.store.repository.UserRepository;
  */
 class OrderServiceTest {
 
+    private UserRepository userRepository;
+    private OrderRepository orderRepository;
+    private OrderService orderService;
+
+    @BeforeEach
+    public void setup() {
+        // Arrange
+        userRepository = mock(UserRepository.class);
+        orderRepository = mock(OrderRepository.class);
+        orderService = new OrderService(userRepository, orderRepository);
+    }
+
     @Test
     public void shouldCreateOrderInDraftForExistingUser() {
         // Arrange
-        UserRepository userRepository = mock(UserRepository.class);
-        OrderRepository orderRepository = mock(OrderRepository.class);
-        OrderService orderService = new OrderService(userRepository, orderRepository);
-
         when(userRepository.existsById(1L)).thenReturn(true);
 
         // Act
@@ -58,10 +67,6 @@ class OrderServiceTest {
     @Test
     public void shouldRejectOrderForUnknownUser() {
         // Arrange
-        UserRepository userRepository = mock(UserRepository.class);
-        OrderRepository orderRepository = mock(OrderRepository.class);
-        OrderService orderService = new OrderService(userRepository, orderRepository);
-
         when(userRepository.existsById(1L)).thenReturn(false);
 
         // Act & Assert
@@ -73,10 +78,6 @@ class OrderServiceTest {
     @Test
     public void shouldNotSaveOrderWhenUserDoesNotExist() {
         // Arrange
-        UserRepository userRepository = mock(UserRepository.class);
-        OrderRepository orderRepository = mock(OrderRepository.class);
-        OrderService orderService = new OrderService(userRepository, orderRepository);
-
         when(userRepository.existsById(1L)).thenReturn(false);
 
         // Act & Assert
@@ -89,10 +90,6 @@ class OrderServiceTest {
     @ValueSource(doubles = {0.0, -100.0, -0.01})
     public void shouldRejectOrderWithInvalidPrice(double price) {
         // Arrange
-        UserRepository userRepository = mock(UserRepository.class);
-        OrderRepository orderRepository = mock(OrderRepository.class);
-        OrderService orderService = new OrderService(userRepository, orderRepository);
-
         when(userRepository.existsById(1L)).thenReturn(true);
 
         // Act & Assert
@@ -111,10 +108,6 @@ class OrderServiceTest {
     @MethodSource("validNextStatuses")
     public void shouldAdvanceOrderToNextStatus(OrderStatus nextStatus) {
         // Arrange
-        UserRepository userRepository = mock(UserRepository.class);
-        OrderRepository orderRepository = mock(OrderRepository.class);
-        OrderService orderService = new OrderService(userRepository, orderRepository);
-
         Order order = new Order(10L, 1L, 100.0);
 
         if (nextStatus == OrderStatus.DISPATCHED) {
@@ -157,10 +150,6 @@ class OrderServiceTest {
     public void shouldRejectInvalidStatusTransition(
         OrderStatus currentStatus, OrderStatus nextStatus) {
         // Arrange
-        UserRepository userRepository = mock(UserRepository.class);
-        OrderRepository orderRepository = mock(OrderRepository.class);
-        OrderService orderService = new OrderService(userRepository, orderRepository);
-
         Order order = new Order(10L, 1L, 100.0);
 
         if (currentStatus == OrderStatus.PROCESSED) {
