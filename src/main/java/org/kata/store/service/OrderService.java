@@ -6,7 +6,7 @@ import org.kata.store.repository.OrderRepository;
 import org.kata.store.repository.UserRepository;
 
 /*
- * TODO: Registro de pedidos.
+ * Registro de pedidos.
  *
  * Requisitos (escribe primero el test de cada uno):
  *   - Crear un pedido para un usuario: queda en estado DRAFT.
