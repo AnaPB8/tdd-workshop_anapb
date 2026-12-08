@@ -2,6 +2,7 @@ package org.kata.store;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.kata.store.domain.Order;
 import org.kata.store.domain.OrderStatus;
@@ -33,17 +34,25 @@ import org.kata.store.service.UserService;
  */
 class OrderRegistryIT {
 
-    @Test
-    public void shouldRegisterUserAndDeliverOrder() {
+    private OrderRepositoryImpl orderRepository;
+    private UserService userService;
+    private OrderService orderService;
+    private User user;
+
+    @BeforeEach
+    public void setup() {
         // Arrange
         UserRepositoryImpl userRepository = new UserRepositoryImpl();
-        OrderRepositoryImpl orderRepository = new OrderRepositoryImpl();
+        orderRepository = new OrderRepositoryImpl();
 
-        UserService userService = new UserService(userRepository);
-        OrderService orderService = new OrderService(userRepository, orderRepository);
+        userService = new UserService(userRepository);
+        orderService = new OrderService(userRepository, orderRepository);
 
-        User user = new User(1L, "Marta", "Lopez");
+        user = new User(1L, "Marta", "Lopez");
+    }
 
+    @Test
+    public void shouldRegisterUserAndDeliverOrder() {
         // Act
         userService.registerUser(user);
         Order order = orderService.createOrder(10L, user.getId(), 100.54);
@@ -58,16 +67,6 @@ class OrderRegistryIT {
 
     @Test
     public void shouldRetrieveDeliveredOrderFromRepository() {
-        // Arrange
-        UserRepositoryImpl userRepository = new UserRepositoryImpl();
-        OrderRepositoryImpl orderRepository = new OrderRepositoryImpl();
-
-        UserService userService = new UserService(userRepository);
-        OrderService orderService = new OrderService(
-            userRepository, orderRepository);
-
-        User user = new User(1L, "Marta", "Lopez");
-
         // Act
         userService.registerUser(user);
         Order order = orderService.createOrder(10L, user.getId(), 100.54);
