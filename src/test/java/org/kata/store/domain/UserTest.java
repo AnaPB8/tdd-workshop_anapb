@@ -60,7 +60,8 @@ class UserTest {
         String name = "Marta";
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class,
-            () -> new User(id, name, surname));
+        IllegalArgumentException exception = assertThrows(
+            IllegalArgumentException.class, () -> new User(id, name, surname));
+        assertEquals("Surname cannot be null or empty", exception.getMessage());
     }
 }
