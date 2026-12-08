@@ -121,4 +121,6 @@ Tienes ejemplos resueltos de Mockito, Cucumber y Testcontainers en la rama `feat
 
 ## Mi captura de SonarQube
 
-<!-- Sustituye esta línea por tu captura: ![Cobertura en SonarQube](docs/sonar.png) -->
+El probelema detectado en Sonar por Cucumber fue clasificado como un falso positivo dado que los
+tests están definidos en los archivos feature.
+![Cobertura en SonarQube](docs/sonarqube-results.png)
