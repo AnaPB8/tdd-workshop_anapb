@@ -42,16 +42,16 @@ public class OrderSteps {
 
     @Given("un pedido en estado {string}")
     public void createOrderWithStatus(String status) {
-        userService.registerUser(new User(1L, "Ana", "García"));
-        order = orderService.createOrder(10L, 1L, 50.0);
+        registerUser(1, "Ana", "García");
+        createOrder(1, 50.0);
 
         OrderStatus currentStatus = OrderStatus.valueOf(status);
 
         if (currentStatus == OrderStatus.PROCESSED) {
-            orderService.changeOrderStatus(order, OrderStatus.PROCESSED);
+            advanceOrder();
         } else if (currentStatus == OrderStatus.DISPATCHED) {
-            orderService.changeOrderStatus(order, OrderStatus.PROCESSED);
-            orderService.changeOrderStatus(order, OrderStatus.DISPATCHED);
+            advanceOrder();
+            advanceOrder();
         }
     }
 
