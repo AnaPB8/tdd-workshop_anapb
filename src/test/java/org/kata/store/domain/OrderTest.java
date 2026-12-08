@@ -26,6 +26,22 @@ import org.junit.jupiter.api.Test;
 class OrderTest {
 
     @Test
+    public void shouldCreateOrderWithIdUserIdAndPrice() {
+        // Arrange
+        long id = 10L;
+        long userId = 1L;
+        double price = 100.54;
+
+        // Act
+        Order order = new Order(id, userId, price);
+
+        // Assert
+        assertEquals(id, order.getId());
+        assertEquals(userId, order.getUserId());
+        assertEquals(price, order.getPrice());
+    }
+
+    @Test
     public void shouldStartInDraftStatus() {
         // Arrange
         Order order = new Order(1L, 1L, 100.0);
