@@ -107,7 +107,11 @@ class OrderTest {
         order.process();
 
         // Act & Assert
-        assertThrows(IllegalStateException.class, () -> order.deliver());
+        IllegalStateException exception = assertThrows(
+            IllegalStateException.class, () -> order.deliver());
+        
+        assertEquals("Only dispatched orders can be delivered",
+            exception.getMessage());
     }
 
     @Test
