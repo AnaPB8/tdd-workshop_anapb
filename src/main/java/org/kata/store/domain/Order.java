@@ -15,12 +15,19 @@ package org.kata.store.domain;
  */
 public class Order {
 
+    private Long id;
+    private Long userId;
+    private Double price;
     private OrderStatus status;
 
-    public Order(long l, long m, double price) {
+    public Order(long id, long userId, double price) {
         if (price <= 0) {
             throw new IllegalArgumentException("Price must be greater than zero");
         }
+
+        this.id = id;
+        this.userId = userId;
+        this.price = price;
         this.status = OrderStatus.DRAFT;
     }
 
@@ -49,5 +56,17 @@ public class Order {
         }
 
         this.status = newStatus;
+    }
+
+    public Long getId() {
+        return this.id;
+    }
+
+    public Long getUserId() {
+        return this.userId;
+    }
+
+    public Double getPrice() {
+        return this.price;
     }
 }
