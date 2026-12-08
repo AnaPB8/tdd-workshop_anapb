@@ -2,10 +2,12 @@ package org.kata.store;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.kata.store.domain.Order;
 import org.kata.store.domain.OrderStatus;
 import org.kata.store.domain.User;
+import org.kata.store.repository.OrderRepositoryImpl;
+import org.kata.store.repository.UserRepositoryImpl;
 import org.kata.store.service.OrderService;
 import org.kata.store.service.UserService;
 
