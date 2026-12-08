@@ -1,5 +1,6 @@
 package org.kata.store.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -54,8 +55,11 @@ class UserServiceTest {
         when(userRepository.existsById(user.getId())).thenReturn(true);
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class,
-            () -> userService.registerUser(user));
+        IllegalArgumentException exception = assertThrows(
+            IllegalArgumentException.class, () -> userService.registerUser(user));
+
+        assertEquals("User with id " + user.getId() + " already exists",
+            exception.getMessage());
     }
 
     @Test
