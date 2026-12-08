@@ -12,7 +12,8 @@ package org.kata.store.domain;
 public class User {
 
     private Long id;
-    private String name, surname;
+    private String name;
+    private String surname;
 
     public User(long id, String name, String surname) {
         validateRequiredStringField(name, "Name");
