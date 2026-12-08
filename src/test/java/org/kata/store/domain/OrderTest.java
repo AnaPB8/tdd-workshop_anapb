@@ -3,8 +3,11 @@ package org.kata.store.domain;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.stream.Stream;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import org.junit.jupiter.api.Test;
@@ -16,15 +19,14 @@ import org.junit.jupiter.api.Test;
  *
  * Ideas de tests (uno por comportamiento, de uno en uno):
  *   - shouldStartInDraftStatus
- *   - shouldMoveFromDraftToProcessed
+ *   - shouldMoveFromDraftToProcessed (agrupado en shouldAdvanceOrderToNextStatus)
  *   - shouldNotSkipFromDraftToDispatched
  *   - shouldNotChangeStatusWhenDelivered
  *   - shouldRejectPriceLowerOrEqualThanZero  (prueba con @ParameterizedTest y @ValueSource)
  *
  * Tests adicionales implementados:
  *   - shouldCreateOrderWithIdUserIdAndPrice
- *   - shouldMoveFromProcessedToDispatched
- *   - shouldMoveFromDispatchedToDelivered
+ *   - shouldAdvanceOrderToNextStatus (hecho usando las 3 transiciones válidas)
  *   - shouldNotSkipFromProcessedToDelivered
  *   - shouldNotMoveFromDispatchedToProcessed
  * 
@@ -67,47 +69,32 @@ class OrderTest {
         assertEquals(OrderStatus.DRAFT, status);
     }
 
-    @Test
-    public void shouldMoveFromDraftToProcessed() {
+    static Stream<OrderStatus[]> validStatusTransitions() {
+        return Stream.of(
+            new OrderStatus[]{OrderStatus.DRAFT, OrderStatus.PROCESSED},
+            new OrderStatus[]{OrderStatus.PROCESSED, OrderStatus.DISPATCHED},
+            new OrderStatus[]{OrderStatus.DISPATCHED, OrderStatus.DELIVERED}
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("validStatusTransitions")
+    public void shouldAdvanceOrderToNextStatus(
+        OrderStatus currentStatus, OrderStatus nextStatus) {
+        // Arrange
+        prepareOrderWithStatus(currentStatus);
+
         // Act
-        order.process();
-        OrderStatus status = order.getStatus();
+        changeOrderStatus(nextStatus);
 
         // Assert
-        assertEquals(OrderStatus.PROCESSED, status);
+        assertEquals(nextStatus, order.getStatus());
     }
 
     @Test
     public void shouldNotSkipFromDraftToDispatched() {
         // Act & Assert
         assertThrows(IllegalStateException.class, () -> order.dispatch());
-    }
-
-    @Test
-    public void shouldMoveFromProcessedToDispatched() {
-        // Arrange
-        order.process();
-
-        // Act
-        order.dispatch();
-        OrderStatus status = order.getStatus();
-
-        // Assert
-        assertEquals(OrderStatus.DISPATCHED, status);
-    }
-
-    @Test
-    public void shouldMoveFromDispatchedToDelivered() {
-        // Arrange
-        order.process();
-        order.dispatch();
-
-        // Act
-        order.deliver();
-        OrderStatus status = order.getStatus();
-
-        // Assert
-        assertEquals(OrderStatus.DELIVERED, status);
     }
 
     @Test
@@ -152,5 +139,30 @@ class OrderTest {
         // Act & Assert
         assertThrows(IllegalArgumentException.class,
             () -> new Order(id, userId, price));
+    }
+
+    private void prepareOrderWithStatus(OrderStatus status) {
+        if (status == OrderStatus.PROCESSED) {
+            order.process();
+        } else if (status == OrderStatus.DISPATCHED) {
+            order.process();
+            order.dispatch();
+        }
+    }
+
+    private void changeOrderStatus(OrderStatus nextStatus) {
+        switch (nextStatus) {
+            case PROCESSED:
+                order.process();
+                break;
+            case DISPATCHED:
+                order.dispatch();
+                break;
+            case DELIVERED:
+                order.deliver();
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid target status");
+        }
     }
 }
