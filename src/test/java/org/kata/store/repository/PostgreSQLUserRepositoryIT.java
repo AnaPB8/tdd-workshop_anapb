@@ -1,5 +1,6 @@
 package org.kata.store.repository;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -13,6 +14,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
  *
  * Tests:
  *   - shouldSaveUserInPostgreSQL
+ *   - shouldReturnFalseWhenUserDoesNotExist
  *
  */
 @Testcontainers
@@ -38,5 +40,21 @@ class PostgreSQLUserRepositoryIT {
 
         // Assert
         assertTrue(repository.existsById(user.getId()));
+    }
+
+    @Test
+    public void shouldReturnFalseWhenUserDoesNotExist() {
+        // Arrange
+        PostgreSQLUserRepository repository =
+            new PostgreSQLUserRepository(
+                postgres.getJdbcUrl(),
+                postgres.getUsername(),
+                postgres.getPassword());
+
+        // Act
+        boolean exists = repository.existsById(99L);
+
+        // Assert
+        assertFalse(exists);
     }
 }
