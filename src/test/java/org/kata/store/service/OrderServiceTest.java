@@ -62,6 +62,9 @@ class OrderServiceTest {
         Order order = orderService.createOrder(10L, 1L, 100.0);
 
         // Assert
+        assertEquals(10L, order.getId());
+        assertEquals(1L, order.getUserId());
+        assertEquals(100.0, order.getPrice());
         assertEquals(OrderStatus.DRAFT, order.getStatus());
         verify(orderRepository).save(order);
     }
