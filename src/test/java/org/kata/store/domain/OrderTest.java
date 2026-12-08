@@ -2,6 +2,8 @@ package org.kata.store.domain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -25,6 +27,14 @@ import org.junit.jupiter.api.Test;
  */
 class OrderTest {
 
+    private Order order;
+
+    @BeforeEach
+    public void setUp() {
+        // Arrange
+        order = new Order(1L, 1L, 100.0);
+    }
+
     @Test
     public void shouldCreateOrderWithIdUserIdAndPrice() {
         // Arrange
@@ -33,7 +43,7 @@ class OrderTest {
         double price = 100.54;
 
         // Act
-        Order order = new Order(id, userId, price);
+        order = new Order(id, userId, price);
 
         // Assert
         assertEquals(id, order.getId());
@@ -43,9 +53,6 @@ class OrderTest {
 
     @Test
     public void shouldStartInDraftStatus() {
-        // Arrange
-        Order order = new Order(1L, 1L, 100.0);
-
         // Act
         OrderStatus status = order.getStatus();
 
@@ -55,9 +62,6 @@ class OrderTest {
 
     @Test
     public void shouldMoveFromDraftToProcessed() {
-        // Arrange
-        Order order = new Order(1L, 1L, 100.0);
-
         // Act
         order.process();
         OrderStatus status = order.getStatus();
@@ -68,9 +72,6 @@ class OrderTest {
 
     @Test
     public void shouldNotSkipFromDraftToDispatched() {
-        // Arrange
-        Order order = new Order(1L, 1L, 100.0);
-
         // Act & Assert
         assertThrows(IllegalStateException.class, () -> order.dispatch());
     }
@@ -78,7 +79,6 @@ class OrderTest {
     @Test
     public void shouldMoveFromProcessedToDispatched() {
         // Arrange
-        Order order = new Order(1L, 1L, 100.0);
         order.process();
 
         // Act
@@ -92,7 +92,6 @@ class OrderTest {
     @Test
     public void shouldMoveFromDispatchedToDelivered() {
         // Arrange
-        Order order = new Order(1L, 1L, 100.0);
         order.process();
         order.dispatch();
 
@@ -107,7 +106,6 @@ class OrderTest {
     @Test
     public void shouldNotSkipFromProcessedToDelivered() {
         // Arrange
-        Order order = new Order(1L, 1L, 100.0);
         order.process();
 
         // Act & Assert
@@ -117,7 +115,6 @@ class OrderTest {
     @Test
     public void shouldNotMoveFromDispatchedToProcessed() {
         // Arrange
-        Order order = new Order(1L, 1L, 100.0);
         order.process();
         order.dispatch();
 
@@ -128,7 +125,6 @@ class OrderTest {
     @Test
     public void shouldNotChangeStatusWhenDelivered() {
         // Arrange
-        Order order = new Order(1L, 1L, 100.0);
         order.process();
         order.dispatch();
         order.deliver();
