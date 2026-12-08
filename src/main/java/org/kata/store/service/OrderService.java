@@ -1,6 +1,7 @@
 package org.kata.store.service;
 
 import org.kata.store.domain.Order;
+import org.kata.store.domain.OrderStatus;
 import org.kata.store.repository.OrderRepository;
 import org.kata.store.repository.UserRepository;
 
@@ -35,5 +36,21 @@ public class OrderService {
         Order order = new Order(id, userId, price);
         this.orderRepository.save(order);
         return order;
+    }
+
+    public void changeOrderStatus(Order order, OrderStatus nextStatus) {
+        switch (nextStatus) {
+            case PROCESSED:
+                order.process();
+                break;
+            case DISPATCHED:
+                order.dispatch();
+                break;
+            case DELIVERED:
+                order.deliver();
+                break;
+            default:
+                throw new IllegalStateException("Invalid status transition");
+        }
     }
 }
