@@ -12,7 +12,7 @@ import org.kata.store.service.OrderService;
 import org.kata.store.service.UserService;
 
 /*
- * TODO: Prueba de integración (repositorio en memoria obligatorio, TestContainers opcional).
+ * Prueba de integración (repositorio en memoria obligatorio, TestContainers opcional).
  *
  * A diferencia de los tests unitarios, aquí NO se usan mocks: se conectan las piezas reales
  * (servicios + repositorios) y se prueba un flujo completo. Por ejemplo:

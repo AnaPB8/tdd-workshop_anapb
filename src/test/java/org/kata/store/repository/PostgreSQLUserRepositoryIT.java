@@ -8,6 +8,13 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
+/*
+ * Extra opcional: prueba de integración con Testcontainers y PostgreSQL.
+ *
+ * Tests:
+ *   - shouldSaveUserInPostgreSQL
+ *
+ */
 @Testcontainers
 class PostgreSQLUserRepositoryIT {
 

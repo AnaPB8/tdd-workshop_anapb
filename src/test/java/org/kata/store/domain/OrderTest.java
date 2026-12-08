@@ -10,7 +10,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.junit.jupiter.api.Test;
 
 /*
- * TODO: Tests unitarios de Order y de su flujo de estados.
+ * Tests unitarios de Order y de su flujo de estados.
  *
  * Empieza aquí: es la parte sin dependencias, la más fácil para arrancar el ciclo Red -> Green -> Refactor.
  *
@@ -21,6 +21,13 @@ import org.junit.jupiter.api.Test;
  *   - shouldNotChangeStatusWhenDelivered
  *   - shouldRejectPriceLowerOrEqualThanZero  (prueba con @ParameterizedTest y @ValueSource)
  *
+ * Tests adicionales implementados:
+ *   - shouldCreateOrderWithIdUserIdAndPrice
+ *   - shouldMoveFromProcessedToDispatched
+ *   - shouldMoveFromDispatchedToDelivered
+ *   - shouldNotSkipFromProcessedToDelivered
+ *   - shouldNotMoveFromDispatchedToProcessed
+ * 
  * Recuerda:
  *   - Patrón AAA: // Arrange, // Act, // Assert.
  *   - Haz un commit en rojo, otro en verde y otro tras refactorizar.

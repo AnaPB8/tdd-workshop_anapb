@@ -14,6 +14,14 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+/*
+ * Extra opcional: implementación de los steps de Cucumber.
+ *
+ * Escenarios:
+ *   - Un pedido nuevo empieza en borrador.
+ *   - El pedido avanza por sus estados (Scenario Outline).
+ * 
+ */
 public class OrderSteps {
     
     private UserRepositoryImpl userRepository = new UserRepositoryImpl();

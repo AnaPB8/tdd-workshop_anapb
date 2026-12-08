@@ -8,12 +8,16 @@ import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.api.Test;
 
 /*
- * TODO: Tests unitarios de User.
+ * Tests unitarios de User.
  *
  * Ideas de tests:
  *   - shouldCreateUserWithIdNameAndSurname
- *   - shouldRejectEmptyName
- *   - shouldRejectNullSurname
+ *   - shouldRejectEmptyName    (ver test adicional que lo sustituye)
+ *   - shouldRejectNullSurname  (ver test adicional que lo sustituye)
+ * 
+ * Tests adicionales implementados:
+ *   - shouldRejectEmptyOrNullName (@ParameterizedTest y @NullAndEmptySource)
+ *   - shouldRejectEmptyOrNullSurname (@ParameterizedTest y @NullAndEmptySource)
  *
  * Pista: assertThrows(...) te devuelve la excepción, así puedes comprobar también su mensaje.
  */

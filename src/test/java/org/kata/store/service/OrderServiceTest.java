@@ -21,7 +21,7 @@ import org.kata.store.repository.OrderRepository;
 import org.kata.store.repository.UserRepository;
 
 /*
- * TODO: Tests unitarios de OrderService con Mockito.
+ * Tests unitarios de OrderService con Mockito.
  *
  * UserRepository y OrderRepository son dependencias: se sustituyen por dobles de prueba.
  *
@@ -29,9 +29,9 @@ import org.kata.store.repository.UserRepository;
  *   - shouldCreateOrderInDraftForExistingUser      -> stub del usuario existente + verify del save
  *   - shouldRejectOrderForUnknownUser              -> stub: existe = false + assertThrows
  *   - shouldNotSaveOrderWhenUserDoesNotExist       -> verify(orderRepository, never()).save(any())
- *   - shouldRejectOrderWithInvalidPrice
- *   - shouldAdvanceOrderToNextStatus
- *   - shouldRejectInvalidStatusTransition
+ *   - shouldRejectOrderWithInvalidPrice            -> (hecho usando 3 precios inválidos con @ValueSource)
+ *   - shouldAdvanceOrderToNextStatus               -> (hecho usando 3 transiciones válidas con @MethodSource)
+ *   - shouldRejectInvalidStatusTransition          -> (hecho usando 13 transiciones inválidas con @MethodSource)
  *
  * Recuerda la diferencia:
  *   - Stub: la dependencia devuelve un valor fijo y compruebas el resultado (estado).

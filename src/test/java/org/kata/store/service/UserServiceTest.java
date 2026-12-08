@@ -13,7 +13,7 @@ import org.kata.store.domain.User;
 import org.kata.store.repository.UserRepository;
 
 /*
- * TODO: Tests unitarios de UserService con Mockito.
+ * Tests unitarios de UserService con Mockito.
  *
  * El UserRepository es una dependencia: aquí se sustituye por un mock, nunca por la implementación real.
  *
