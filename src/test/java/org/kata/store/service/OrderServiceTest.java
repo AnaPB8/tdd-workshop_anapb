@@ -130,4 +130,52 @@ class OrderServiceTest {
         // Assert
         assertEquals(nextStatus, order.getStatus());
     }
+
+    static Stream<OrderStatus[]> invalidStatusTransitions() {
+        return Stream.of(
+            new OrderStatus[]{OrderStatus.DRAFT, OrderStatus.DRAFT},
+            new OrderStatus[]{OrderStatus.DRAFT, OrderStatus.DISPATCHED},
+            new OrderStatus[]{OrderStatus.DRAFT, OrderStatus.DELIVERED},
+
+            new OrderStatus[]{OrderStatus.PROCESSED, OrderStatus.DRAFT},
+            new OrderStatus[]{OrderStatus.PROCESSED, OrderStatus.PROCESSED},
+            new OrderStatus[]{OrderStatus.PROCESSED, OrderStatus.DELIVERED},
+
+            new OrderStatus[]{OrderStatus.DISPATCHED, OrderStatus.DRAFT},
+            new OrderStatus[]{OrderStatus.DISPATCHED, OrderStatus.PROCESSED},
+            new OrderStatus[]{OrderStatus.DISPATCHED, OrderStatus.DISPATCHED},
+
+            new OrderStatus[]{OrderStatus.DELIVERED, OrderStatus.DRAFT},
+            new OrderStatus[]{OrderStatus.DELIVERED, OrderStatus.PROCESSED},
+            new OrderStatus[]{OrderStatus.DELIVERED, OrderStatus.DISPATCHED},
+            new OrderStatus[]{OrderStatus.DELIVERED, OrderStatus.DELIVERED}
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("invalidStatusTransitions")
+    public void shouldRejectInvalidStatusTransition(
+        OrderStatus currentStatus, OrderStatus nextStatus) {
+        // Arrange
+        UserRepository userRepository = mock(UserRepository.class);
+        OrderRepository orderRepository = mock(OrderRepository.class);
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+
+        Order order = new Order(10L, 1L, 100.0);
+
+        if (currentStatus == OrderStatus.PROCESSED) {
+            order.process();
+        } else if (currentStatus == OrderStatus.DISPATCHED) {
+            order.process();
+            order.dispatch();
+        } else if (currentStatus == OrderStatus.DELIVERED) {
+            order.process();
+            order.dispatch();
+            order.deliver();
+        }
+
+        // Act & Assert
+        assertThrows(IllegalStateException.class,
+            () -> orderService.changeOrderStatus(order, nextStatus));
+    }
 }
