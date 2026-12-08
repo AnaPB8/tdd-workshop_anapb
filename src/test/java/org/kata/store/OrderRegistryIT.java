@@ -25,6 +25,11 @@ import org.kata.store.service.UserService;
  *     (@Testcontainers, @Container y PostgreSQLContainer; las dependencias ya están en el pom.xml).
  *
  * Las clases que terminan en IT las ejecuta maven-failsafe-plugin con `mvn verify`, no con `mvn test`.
+ * 
+ * Tests implementados:
+ *   - shouldRegisterUserAndDeliverOrder
+ *   - shouldRetrieveDeliveredOrderFromRepository
+ * 
  */
 class OrderRegistryIT {
 
@@ -49,5 +54,31 @@ class OrderRegistryIT {
 
         // Assert
         assertEquals(OrderStatus.DELIVERED, order.getStatus());
+    }
+
+    @Test
+    public void shouldRetrieveDeliveredOrderFromRepository() {
+        // Arrange
+        UserRepositoryImpl userRepository = new UserRepositoryImpl();
+        OrderRepositoryImpl orderRepository = new OrderRepositoryImpl();
+
+        UserService userService = new UserService(userRepository);
+        OrderService orderService = new OrderService(
+            userRepository, orderRepository);
+
+        User user = new User(1L, "Marta", "Lopez");
+
+        // Act
+        userService.registerUser(user);
+        Order order = orderService.createOrder(10L, user.getId(), 100.54);
+
+        orderService.changeOrderStatus(order, OrderStatus.PROCESSED);
+        orderService.changeOrderStatus(order, OrderStatus.DISPATCHED);
+        orderService.changeOrderStatus(order, OrderStatus.DELIVERED);
+
+        Order retrievedOrder = orderRepository.findById(order.getId());
+
+        // Assert
+        assertEquals(OrderStatus.DELIVERED, retrievedOrder.getStatus());
     }
 }
