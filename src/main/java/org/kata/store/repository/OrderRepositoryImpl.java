@@ -14,4 +14,9 @@ public class OrderRepositoryImpl implements OrderRepository {
         orders.put(order.getId(), order);
     }
 
+    @Override
+    public Order findById(Long id) {
+        return orders.get(id);
+    }
+
 }
