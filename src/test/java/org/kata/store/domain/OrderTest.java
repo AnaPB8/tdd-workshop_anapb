@@ -121,7 +121,11 @@ class OrderTest {
         order.dispatch();
 
         // Act & Assert
-        assertThrows(IllegalStateException.class, () -> order.process());
+        IllegalStateException exception = assertThrows(
+            IllegalStateException.class, () -> order.process());
+
+        assertEquals("Only draft orders can be processed",
+            exception.getMessage());
     }
 
     @Test
